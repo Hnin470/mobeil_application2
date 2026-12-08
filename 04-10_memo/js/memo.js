@@ -1,4 +1,30 @@
 "use strict";
+
+function playSound(src) {
+  const audio = new Audio(src);
+  audio.currentTime = 0;
+  audio.play().catch((err) => {
+    console.log("Audio play error:", err);
+  });
+}
+
+function attachSwalButtonSound() {
+  const okBtn = Swal.getConfirmButton();
+  const cancelBtn = Swal.getCancelButton();
+
+  if (okBtn) {
+    okBtn.addEventListener("click", () => {
+      playSound("sound/HH1.mp3");
+    });
+  }
+
+  if (cancelBtn) {
+    cancelBtn.addEventListener("click", () => {
+      playSound("sound/HH2.mp3");
+    });
+  }
+}
+
 window.addEventListener(
   "DOMContentLoaded",
   function () {
@@ -15,6 +41,7 @@ window.addEventListener(
   },
   false
 );
+
 function saveLocalStorage() {
   const save = document.getElementById("save");
 
@@ -32,6 +59,7 @@ function saveLocalStorage() {
           html: "Key, Memoはいずれも必須です。",
           type: "error",
           allowOutsideClick: false,
+          onOpen: attachSwalButtonSound,
         });
         return;
       } else {
@@ -47,6 +75,7 @@ function saveLocalStorage() {
           html: w_msg,
           type: "question",
           showCancelButton: true,
+          onOpen: attachSwalButtonSound,
         }).then(function (result) {
           if (result.value === true) {
             localStorage.setItem(key, value);
@@ -58,6 +87,7 @@ function saveLocalStorage() {
                 "localStorageに " + key + " と " + value + " を保存しました。",
               type: "success",
               allowOutsideClick: false,
+              onOpen: attachSwalButtonSound,
             });
 
             document.getElementById("textKey").value = "";
@@ -103,6 +133,7 @@ function delLocalStorage() {
           type: "question",
           showCancelButton: true,
           allowOutsideClick: false,
+          onOpen: attachSwalButtonSound,
         }).then(function (result) {
           if (result.value) {
             for (let i = 0; i < chkbox1.length; i++) {
@@ -119,6 +150,7 @@ function delLocalStorage() {
                 "LocalStorageから " + w_cnt + " 件を削除 (delete) しました。",
               type: "success",
               allowOutsideClick: false,
+              onOpen: attachSwalButtonSound,
             });
 
             document.getElementById("textKey").value = "";
@@ -130,6 +162,8 @@ function delLocalStorage() {
     false
   );
 }
+
+// version-up5 add-str
 const table1 = document.getElementById("table1");
 table1.addEventListener("click", (e) => {
   if (e.target.classList.contains("trash") === true) {
@@ -142,6 +176,7 @@ table1.addEventListener("click", (e) => {
       html: w_delete,
       type: "question",
       showCancelButton: true,
+      onOpen: attachSwalButtonSound,
     }).then((result) => {
       if (result.value === true) {
         localStorage.removeItem(key);
@@ -152,6 +187,7 @@ table1.addEventListener("click", (e) => {
           html: w_msg,
           type: "success",
           allowOutsideClick: false,
+          onOpen: attachSwalButtonSound,
         });
         document.getElementById("textKey").value = "";
         document.getElementById("textMemo").value = "";
@@ -159,6 +195,7 @@ table1.addEventListener("click", (e) => {
     });
   }
 });
+// version-up5 add-end
 
 function allClearLocalStorage() {
   const allClear = document.getElementById("allClear");
@@ -174,6 +211,7 @@ function allClearLocalStorage() {
         type: "question",
         showCancelButton: true,
         allowOutsideClick: false,
+        onOpen: attachSwalButtonSound,
       }).then(function (result) {
         if (result.value) {
           localStorage.clear();
@@ -184,6 +222,7 @@ function allClearLocalStorage() {
             html: "LocalStorageのデータを全て削除(all clear)しました。",
             type: "success",
             allowOutsideClick: false,
+            onOpen: attachSwalButtonSound,
           });
 
           document.getElementById("textKey").value = "";
@@ -194,6 +233,7 @@ function allClearLocalStorage() {
     false
   );
 }
+
 function selectCheckBox(mode) {
   let w_cnt = 0;
   const chkbox1 = document.getElementsByName("chkbox1");
@@ -222,6 +262,7 @@ function selectCheckBox(mode) {
         html: "1つ選択 (select) してください。",
         type: "warning",
         allowOutsideClick: false,
+        onOpen: attachSwalButtonSound,
       });
     }
   } else if (mode === "del") {
@@ -233,6 +274,7 @@ function selectCheckBox(mode) {
         html: "1つ以上選択してください。",
         type: "warning",
         allowOutsideClick: false,
+        onOpen: attachSwalButtonSound,
       });
     }
   }
